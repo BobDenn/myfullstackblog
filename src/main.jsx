@@ -11,38 +11,52 @@ import Write from "./Routes/Write.jsx";
 import LoginPage from "./Routes/LoginPage.jsx";
 import SinglePostPage from "./Routes/SinglePostPage.jsx";
 import RegisterPage from "./Routes/RegisterPage.jsx";
+import MainLayout from './Layouts/MainLayout.jsx';
+import { ClerkProvider } from '@clerk/clerk-react';
 
+const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY
+
+if (!PUBLISHABLE_KEY) {
+  throw new Error('Missing Publishable Key')
+}
 
 
 const router = createBrowserRouter([
   {
-    path: "/",
-    element: <Homepage/>,
-  },
-  {
-    path: "/posts",
-    element: <PostListPage/>,
-  },
-  {
-    path: "/:slug",
-    element: <SinglePostPage/>,
-  },
-  {
-    path: "/write",
-    element: <Write/>,
-  },
-  {
-    path: "/login",
-    element: <LoginPage/>,
-  },
-  {
-    path: "/register",
-    element: <RegisterPage/>,
-  },
+    element:<MainLayout/>,
+    children:[
+      {
+        path: "/",
+        element: <Homepage/>,
+      },
+      {
+        path: "/posts",
+        element: <PostListPage/>,
+      },
+      {
+        path: "/:slug",
+        element: <SinglePostPage/>,
+      },
+      {
+        path: "/write",
+        element: <Write/>,
+      },
+      {
+        path: "/login",
+        element: <LoginPage/>,
+      },
+      {
+        path: "/register",
+        element: <RegisterPage/>,
+      },
+    ]
+  }
 ]);
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <ClerkProvider publishableKey={PUBLISHABLE_KEY}>
+      <RouterProvider router={router} />
+    </ClerkProvider>
   </StrictMode>,
 )
