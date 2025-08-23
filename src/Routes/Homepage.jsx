@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import MainCategories from "../Components/MainCategories";
 
 
 const Homepage = () => {
@@ -45,7 +46,8 @@ const Homepage = () => {
                     </button>
                 </Link>
             </div>
-            
+            {/* MAIN CATEGORIES */}
+            <MainCategories />
             {/* FEATURED POSTS */}
             {/* POST LIST */}
         </div>
