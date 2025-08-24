@@ -7,7 +7,8 @@ const FeaturedPosts = () => {
             {/* first */}
             <div className="w-full lg:w-1/2 flex flex-col gap-4">
                 {/* image */}
-                <Imagek src="featured1.jpeg" alt="Featured Post 1" className="rounded-3xl object-cover"/>
+                <Imagek src="featured1.jpeg" alt="Featured Post 1" className="rounded-3xl object-cover" w="895"/>
+                {/*details */}
                 {/*details */}
                 <div className="flex items-center gap-4">
                     <h1 className="font-semibold lg:text-lg">01.</h1>
@@ -25,7 +26,9 @@ const FeaturedPosts = () => {
                 {/* 1 */}
                 <div className="lg:h-1/3 flex justify-between gap-4">
                     {/* img */}
-                    <Imagek src="featured2.jpeg" alt="Featured Post 2" className="w-1/3 rounded-3xl aspect-video"/>
+                    <div className="w-1/3 aspect-video">
+                        <Imagek src="featured2.jpeg" alt="Featured Post 2" className="rounded-3xl object-cover w-full h-full" w="298"/>
+                    </div>
                     {/* detail */}
                     <div className="w-2/3">
                         <div className="flex items-center gap-4 text-sm lg:text-base mb-4">
@@ -42,13 +45,15 @@ const FeaturedPosts = () => {
                 {/* 2 */}
                 <div className="lg:h-1/3 flex justify-between gap-4">
                     {/* img */}
-                    <Imagek src="featured2.jpeg" alt="Featured Post 2" className="w-1/3 rounded-3xl aspect-video"/>
+                    <div className="w-1/3 aspect-video">
+                        <Imagek src="featured3.jpeg" alt="Featured Post 3" className="rounded-3xl object-cover w-full h-full" w="298"/>
+                    </div>
                     {/* detail */}
                     <div className="w-2/3">
                         <div className="flex items-center gap-4 text-sm lg:text-base mb-4">
-                            <h1 className="font-semibold">02.</h1>
+                            <h1 className="font-semibold">03.</h1>
                             <Link className="text-blue-800">Web Design</Link>
-                            <span className="text-gray-500 text-sm">1 days ago</span>
+                            <span className="text-gray-500 text-sm">3 days ago</span>
                         </div>
                         {/* title */}
                         <Link to="/test" className="text-base sm:text-lg md:text-2xl lg:text-xl xl:text-2xl font-medium">
@@ -59,11 +64,13 @@ const FeaturedPosts = () => {
                 {/* 3 */}
                 <div className="lg:h-1/3 flex justify-between gap-4">
                     {/* img */}
-                    <Imagek src="featured2.jpeg" alt="Featured Post 2" className="w-1/3 rounded-3xl aspect-video"/>
+                    <div className="w-1/3 aspect-video">
+                        <Imagek src="featured4.jpeg" alt="Featured Post 4" className="rounded-3xl object-cover w-full h-full" w="298"/>
+                    </div>
                     {/* detail */}
                     <div className="w-2/3">
                         <div className="flex items-center gap-4 text-sm lg:text-base mb-4">
-                            <h1 className="font-semibold">02.</h1>
+                            <h1 className="font-semibold">04.</h1>
                             <Link className="text-blue-800">Web Design</Link>
                             <span className="text-gray-500 text-sm">1 days ago</span>
                         </div>
